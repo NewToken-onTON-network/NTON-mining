@@ -11,4 +11,23 @@
 <div id="p-up" class="page"><br><h2>⬆️ Upgrade</h2><div class="box">Level 1 - 0.37 TH/s<br><br>Upgrade to Level 2 - 100 NTON<br><button class="minebtn" onclick="alert('Trial pa lang - Level 1 ka muna Boss')">⬆️ UPGRADE - 100 NTON</button></div></div>
 
 <div id="p-earn" class="page"><br><h2>🎁 Earn - TASK</h2><p style="color:#666">1. Pindutin mo JOIN - lilipat ka<br>2. Pag balik mo - pindutin mo CLAIM +5<br>3. Pag hindi ka nag-JOIN - hindi mo ma-CLAIM</p>
-<div class="t"><b>1. Join Now
+<div class="t"><b>1. Join NTON Official +5</b><br><a href="https://t.me/NTON_Officiall" target="_blank">https://t.me/NTON_Officiall</a><div class="row"><a href="https://t.me/NTON_Officiall" target="_blank" onclick="unlock(0)">👉 JOIN</a><button id="cb0" disabled onclick="claim(5,this)">🔒 JOIN MUNA</button></div></div>
+<div class="t"><b>2. Join Community +5</b><br><a href="https://t.me/newTokenOnTonNetwork" target="_blank">https://t.me/newTokenOnTonNetwork</a><div class="row"><a href="https://t.me/newTokenOnTonNetwork" target="_blank" onclick="unlock(1)">👉 JOIN</a><button id="cb1" disabled onclick="claim(5,this)">🔒 JOIN MUNA</button></div></div>
+<div class="t"><b>3. Join Discord +5</b><br><a href="https://discord.gg/ePdsK5rGT" target="_blank">https://discord.gg/ePdsK5rGT</a><div class="row"><a href="https://discord.gg/ePdsK5rGT" target="_blank" onclick="unlock(2)">👉 JOIN</a><button id="cb2" disabled onclick="claim(5,this)">🔒 JOIN MUNA</button></div></div>
+<div class="t"><b>4. Follow X +5</b><br><a href="https://x.com/NTONnetwork" target="_blank">https://x.com/NTONnetwork</a><div class="row"><a href="https://x.com/NTONnetwork" target="_blank" onclick="unlock(3)">👉 JOIN</a><button id="cb3" disabled onclick="claim(5,this)">🔒 JOIN MUNA</button></div></div>
+<div class="t"><b>5. Follow Facebook +5</b><br><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank">https://www.facebook.com/share/1CSNzf64b4/</a><div class="row"><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank" onclick="unlock(4)">👉 JOIN</a><button id="cb4" disabled onclick="claim(5,this)">🔒 JOIN MUNA</button></div></div>
+</div>
+
+<div id="p-fr" class="page"><br><h2>👥 Friends</h2><div class="box">Invite mo friends mo<br><br><b>https://t.me/NTON_Officiall</b><br><br><button class="minebtn" onclick="alert('Copy mo link sa taas Boss')">📋 COPY INVITE LINK</button></div></div>
+<div id="p-pro" class="page"><br><h2>👤 Profile</h2><div class="box">NTON Miner<br>Balance: <b id="b2">0.0000</b> $NTON<br>Level: 1<br>Wallet: Not Connected - Trial<br><br><button class="minebtn" onclick="alert('Trial pa - Wallet soon Boss')">🔗 CONNECT TON WALLET</button></div></div>
+
+<div class="nav">
+<button onclick="show('up',this)"><b>⬆️</b>Upgrade</button>
+<button onclick="show('earn',this)"><b>🎁</b>Earn</button>
+<button class="mine on" onclick="show('mine',this)">⛏️</button>
+<button onclick="show('fr',this)"><b>👥</b>Friends</button>
+<button onclick="show('pro',this)"><b>👤</b>Profile</button>
+</div>
+<script>let bal=parseFloat(localStorage.getItem('nton')||0),on=false,sec=0,iv;let joined=JSON.parse(localStorage.getItem('joined')||'[false,false,false,false,false]');function upd(){document.getElementById('b').innerText=bal.toFixed(4);document.getElementById('b2').innerText=bal.toFixed(4);document.getElementById('h').innerText=bal.toFixed(2);document.getElementById('st').innerText=bal.toFixed(2)+' / 9.13';document.getElementById('bar').style.width=Math.min(100,bal/9.13*100)+'%';localStorage.setItem('nton',bal);joined.forEach((j,i)=>{let btn=document.getElementById('cb'+i);if(j&&!btn.disabled==false){}if(j){btn.disabled=false;btn.classList.add('ok');if(btn.innerText.includes('JOIN'))btn.innerText='Claim +5'}})}upd();function show(p,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));btn.classList.add('on')}function mine(){on=!on;let btn=document.getElementById('mb'),coin=document.getElementById('c');if(on){btn.innerText='⏹️ STOP';coin.classList.add('spin');document.getElementById('r').innerText='TRIAL: +36 /hr';iv=setInterval(()=>{sec++;document.getElementById('tm').innerText='Mining: '+sec+'s - TRIAL: +36 /hr';bal+=0.01;upd()},1000)}else{btn.innerText='⛏️ START MINING';coin.classList.remove('spin');document.getElementById('r').innerText='+0 /hr';clearInterval(iv)}}function unlock(i){joined[i]=true;localStorage.setItem('joined',JSON.stringify(joined));let btn=document.getElementById('cb'+i);btn.disabled=false;btn.classList.add('ok');btn.innerText='Claim +5'}function claim(a,btn){bal+=a;upd();btn.innerText='DONE ✅';btn.disabled=true}function claimMine(){alert('Na-claim mo na Boss - nasa Balance mo na - '+bal.toFixed(4)+' NTON')}</script>
+<style>.spin{animation:s 1s linear infinite}@keyframes s{to{transform:rotateY(360deg)}}</style>
+</body></html>
