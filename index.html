@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NTON Mining Trial</title><style>body{background:#0a0a0a;color:#fff;text-align:center;font-family:Arial;padding:15px}.coin{width:200px;height:200px;border-radius:50%;border:3px solid gold}.spin{animation:s 2s linear infinite}@keyframes s{to{transform:rotateY(360deg)}}.box{background:#1a1a1a;padding:15px;border-radius:12px;border:1px solid gold;margin:12px}button{background:gold;color:#000;font-weight:bold;padding:12px;border:none;border-radius:10px;width:92%;margin:6px;font-size:18px}.t{background:#1a1a1a;padding:10px;margin:7px;border-radius:10px;text-align:left}.t a{color:gold} .t button{width:auto;padding:7px 12px;font-size:14px;float:right;margin:0}</style></head><body>
+<h2>NEW Token on TON ($NTON)</h2>
+<img id="c" src="NTON-mining.gif" class="coin">
+<div class="box">Balance: <b id="b">0.00</b> $NTON<br><span id="r">+0 /hr</span><br><span id="tm">Mining: 0s</span></div>
+<button id="mb" onclick="mine()">⛏️ START MINING</button>
+<h3>📋 TRIAL TASKS</h3>
+<div class="t"><a href="https://t.me/NTON_Officiall" target="_blank">Join NTON Official</a> +5<button onclick="claim(5,this)">Claim</button></div>
+<div class="t"><a href="https://t.me/newTokenOnTonNetwork" target="_blank">Join Community</a> +5<button onclick="claim(5,this)">Claim</button></div>
+<div class="t"><a href="https://discord.gg/ePdsK5rGT" target="_blank">Join Discord</a> +5<button onclick="claim(5,this)">Claim</button></div>
+<div class="t"><a href="https://x.com/NTONnetwork" target="_blank">Follow X</a> +5<button onclick="claim(5,this)">Claim</button></div>
+<div class="t"><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank">Follow Facebook</a> +5<button onclick="claim(5,this)">Claim</button></div>
+<script>let bal=parseFloat(localStorage.getItem('nton')||0),on=false,sec=0,iv;document.getElementById('b').innerText=bal.toFixed(2);function mine(){on=!on;let btn=document.getElementById('mb'),coin=document.getElementById('c');if(on){btn.innerText='⏹️ STOP';coin.classList.add('spin');document.getElementById('r').innerText='+1.00 /hr';iv=setInterval(()=>{sec++;document.getElementById('tm').innerText='Mining: '+sec+'s';bal+=1/3600;document.getElementById('b').innerText=bal.toFixed(2);localStorage.setItem('nton',bal)},1000)}else{btn.innerText='⛏️ START MINING';coin.classList.remove('spin');document.getElementById('r').innerText='+0 /hr';clearInterval(iv)}}function claim(a,btn){bal+=a;document.getElementById('b').innerText=bal.toFixed(2);localStorage.setItem('nton',bal);btn.innerText='DONE ✅';btn.disabled=true}</script>
+</body></html>
