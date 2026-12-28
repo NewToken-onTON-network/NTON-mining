@@ -8,7 +8,7 @@
 <div class="t"><b>4. Follow X +5</b><br><a href="https://x.com/NTONnetwork" target="_blank">https://x.com/NTONnetwork</a><div class="row"><a href="https://x.com/NTONnetwork" target="_blank" onclick="unlock(3)">👉 JOIN</a><button id="cb3" disabled onclick="claim(5,this)">🔒 JOIN FIRST</button></div></div>
 <div class="t"><b>5. Follow Facebook +5</b><br><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank">https://www.facebook.com/share/1CSNzf64b4/</a><div class="row"><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank" onclick="unlock(4)">👉 JOIN</a><button id="cb4" disabled onclick="claim(5,this)">🔒 JOIN FIRST</button></div></div>
 </div>
-<div id="p-fr" class="page"><br><h2>👥 Friends - Invite</h2><div class="box">Invite friends = +10 per friend<br>My Invites: <b id="invCount">0</b><br><br><b id="myInvite" style="word-break:break-all;font-size:13px">Loading your invite link...</b><br><br><button class="minebtn" onclick="copyInvite()">📋 COPY MY INVITE LINK</button><input id="inviteName" placeholder="Type friend name who joined - ex: Juan" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;margin-top:8px"><button class="minebtn" onclick="claimInvite()" style="background:#8aff00">✅ CLAIM MY INVITE +10</button><p style="color:green;font-weight:bold;font-size:13px" id="claimMsg"></p><p style="color:#666;font-size:13px" id="invMsg">This is YOUR link. Your friends will get THEIR OWN link when they open it.</p><p style="color:#666;font-size:13px" id="refInfo"></p><div style="background:#eef2e6;padding:10px;border-radius:10px;margin-top:10px"><b>My Invite List</b><br><span style="font-size:13px;color:#666" id="inviteList">No invites yet - Share your link!</span></div></div></div>
+<div id="p-fr" class="page"><br><h2>👥 Friends - Invite</h2><div class="box" style="text-align:center"><div style="font-size:42px">👥</div><b style="font-size:22px">Invite & Earn</b><br><span style="color:#666;font-size:13px">+10 NTON per friend - Automatic</span><br><br><div style="display:flex;gap:8px"><div style="flex:1;background:#eef2e6;padding:12px;border-radius:14px"><b style="font-size:24px" id="invCount">0</b><br><span style="color:#666;font-size:12px">My Invites</span></div><div style="flex:1;background:#e6ffe6;padding:12px;border-radius:14px"><b style="font-size:24px;color:green" id="invEarned">+0 NTON</b><br><span style="color:#666;font-size:12px">Earned</span></div></div><br><div style="background:#f5f5f5;padding:10px;border-radius:10px;word-break:break-all;font-size:12px" id="myInvite">Loading...</div><button class="minebtn" onclick="copyInvite()">📋 COPY MY INVITE LINK</button><p style="color:green;font-size:13px" id="autoStatus">🟢 Auto-check ON - New invites appear here automatically</p><p style="color:#666;font-size:13px" id="invMsg">Share your link. When friend opens it, they appear here automatically.</p><p style="color:#666;font-size:13px" id="refInfo"></p></div><div style="background:#fff;padding:12px;border-radius:14px;margin:12px 0"><b>Your Crew 👥</b><br><span style="font-size:12px;color:#888" id="inviteList">No invites yet - Share your link!</span></div></div>
 <div id="p-pro" class="page"><br><h2>👤 Profile</h2><div class="box">NTON Miner<br>ID: <b id="myId">Guest</b><br>Balance: <b id="b2">0.0000</b> $NTON<br>Level: 1<br>Wallet: Not Connected<br><br><button class="minebtn" onclick="alert('Wallet connect coming soon')">🔗 CONNECT TON WALLET</button></div></div>
 <div class="nav"><button onclick="show('up',this)"><b>⬆️</b>Upgrade</button><button onclick="show('earn',this)"><b>🎁</b>Earn</button><button class="mine on" onclick="show('mine',this)">⛏️</button><button onclick="show('fr',this)"><b>👥</b>Friends</button><button onclick="show('pro',this)"><b>👤</b>Profile</button></div>
 <script>
@@ -16,11 +16,48 @@ let bal=parseFloat(localStorage.getItem('nton')||0),on=false,sec=0,iv;
 let joined=JSON.parse(localStorage.getItem('joined')||'[false,false,false,false,false]');
 let invites=parseInt(localStorage.getItem('my_invites')||0);
 let inviteNames=JSON.parse(localStorage.getItem('invite_names')||'[]');
-let myId="guest";
+let inviteIds=JSON.parse(localStorage.getItem('invite_ids')||'[]');
+let myId="guest"; let myName="Miner";
 let myInviteLink="https://t.me/NTON_mining_bot/app";
-if(window.Telegram && Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();let u=Telegram.WebApp.initDataUnsafe?.user;if(u){myId=String(u.id);}let start=Telegram.WebApp.initDataUnsafe?.start_param;if(start && start.indexOf("ref_")==0){let inviter=start.replace("ref_","");if(inviter!=myId && !localStorage.getItem('joined_via')){localStorage.setItem('joined_via',inviter);let el=document.getElementById('refInfo');if(el) el.innerText="You joined via invite from ID: "+inviter+" - They get +10";}}}
+if(window.Telegram && Telegram.WebApp){
+ Telegram.WebApp.ready(); Telegram.WebApp.expand();
+ let u=Telegram.WebApp.initDataUnsafe?.user;
+ if(u){ myId=String(u.id); myName=u.first_name||u.username||("User "+u.id); }
+ let start=Telegram.WebApp.initDataUnsafe?.start_param;
+ if(start && start.indexOf("ref_")==0){
+  let inviter=start.replace("ref_","");
+  if(inviter!=myId && !localStorage.getItem('joined_via')){
+   localStorage.setItem('joined_via',inviter);
+   let el=document.getElementById('refInfo'); if(el) el.innerText="You joined via invite from ID: "+inviter+" - They get +10";
+   try{ fetch('https://ntfy.sh/nton-invite-'+inviter,{method:'POST',body: JSON.stringify({id:myId,name:myName})}); }catch(e){}
+  }
+ }
+}
 myInviteLink="https://t.me/NTON_mining_bot/app?startapp=ref_"+myId;
-function showInvites(){let el=document.getElementById('inviteList');if(!el) return;if(inviteNames.length==0){el.innerText='No invites yet - Share your link!';}else{el.innerHTML=inviteNames.map((x,i)=>(i+1)+'. '+x+' - +10 NTON').join('<br>');}}
+function showInvites(){
+ let el=document.getElementById('inviteList'); let earn=document.getElementById('invEarned');
+ if(earn) earn.innerText='+'+(inviteNames.length*10)+' NTON';
+ if(!el) return;
+ if(inviteNames.length==0){el.innerHTML='<span style="color:#888">No invites yet - Share your link!</span>';}
+ else{ el.innerHTML=inviteNames.map((x,i)=>'<div style="display:flex;align-items:center;gap:10px;background:#f8fff0;padding:10px;border-radius:12px;margin-top:8px"><div style="width:36px;height:36px;background:#8aff00;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold">'+x.charAt(0).toUpperCase()+'</div><div style="flex:1"><b>'+x+'</b><br><span style="font-size:11px;color:#888">Invited • Joined</span></div><b style="color:green">+10</b></div>').join(''); }
+}
+function addInviteAuto(id,name){
+ if(inviteIds.includes(id)) return;
+ inviteIds.push(id); inviteNames.push(name); invites=inviteNames.length; bal+=10;
+ localStorage.setItem('my_invites',invites); localStorage.setItem('invite_names',JSON.stringify(inviteNames)); localStorage.setItem('invite_ids',JSON.stringify(inviteIds));
+ upd();
+ let s=document.getElementById('autoStatus'); if(s) s.innerText='✅ New invite auto-added: '+name+' - Total: '+invites;
+}
+async function checkInvites(){
+ if(myId=="guest") return;
+ try{
+  let r=await fetch('https://ntfy.sh/nton-invite-'+myId+'/json?since=all&poll=1');
+  let txt=await r.text();
+  let lines=txt.split('\n').filter(Boolean);
+  for(let line of lines){ try{ let j=JSON.parse(line); if(j.message){ let d=JSON.parse(j.message); if(d.id && d.id!=myId) addInviteAuto(String(d.id), d.name||("User "+d.id)); } }catch(e){} }
+ }catch(e){}
+}
+setInterval(checkInvites,8000); checkInvites();
 function upd(){document.getElementById('b').innerText=bal.toFixed(4);document.getElementById('b2').innerText=bal.toFixed(4);document.getElementById('h').innerText=bal.toFixed(2);document.getElementById('st').innerText=bal.toFixed(2)+' / 9.13';document.getElementById('bar').style.width=Math.min(100,bal/9.13*100)+'%';document.getElementById('myId').innerText=myId;document.getElementById('myInvite').innerText=myInviteLink;document.getElementById('invCount').innerText=invites;document.getElementById('crew').innerText=invites;localStorage.setItem('nton',bal);showInvites();joined.forEach((j,i)=>{let btn=document.getElementById('cb'+i);if(j){btn.disabled=false;btn.classList.add('ok');if(btn.innerText.includes('JOIN'))btn.innerText='Claim +5'}})}
 upd();
 function show(p,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0)}
@@ -29,6 +66,5 @@ function unlock(i){joined[i]=true;localStorage.setItem('joined',JSON.stringify(j
 function claim(a,btn){bal+=a;upd();btn.innerText='DONE ✅';btn.disabled=true}
 function claimMine(){alert('Claimed - Balance: '+bal.toFixed(4)+' NTON')}
 function copyInvite(){if(navigator.clipboard){navigator.clipboard.writeText(myInviteLink);}document.getElementById('invMsg').innerText='✅ Copied! This is YOUR link - Share it!';}
-function claimInvite(){let inp=document.getElementById('inviteName');let n=inp.value.trim();if(!n) n='Friend '+(invites+1);invites++;bal+=10;inviteNames.push(n);localStorage.setItem('my_invites',invites);localStorage.setItem('invite_names',JSON.stringify(inviteNames));inp.value='';upd();document.getElementById('claimMsg').innerText='✅ Claimed! '+n+' - My Invites: '+invites+' - +10 NTON';}
 </script>
 </body></html>
