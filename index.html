@@ -8,37 +8,6 @@
 <div class="t"><b>4. Follow X +5</b><br><a href="https://x.com/NTONnetwork" target="_blank">https://x.com/NTONnetwork</a><div class="row"><a href="https://x.com/NTONnetwork" target="_blank" onclick="unlock(3)">👉 JOIN</a><button id="cb3" disabled onclick="claim(5,this)">🔒 JOIN FIRST</button></div></div>
 <div class="t"><b>5. Follow Facebook +5</b><br><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank">https://www.facebook.com/share/1CSNzf64b4/</a><div class="row"><a href="https://www.facebook.com/share/1CSNzf64b4/" target="_blank" onclick="unlock(4)">👉 JOIN</a><button id="cb4" disabled onclick="claim(5,this)">🔒 JOIN FIRST</button></div></div>
 </div>
-<div id="p-fr" class="page"><br><h2>👥 Friends - Invite</h2><div class="box">Invite friends = +10 per friend<br>My Invites: <b id="invCount">0</b><br><br><b id="myInvite" style="word-break:break-all;font-size:13px">Loading your invite link...</b><br><br><button class="minebtn" onclick="copyInvite()">📋 COPY MY INVITE LINK</button><p style="color:#666;font-size:13px" id="invMsg">This is YOUR link. Your friends will get THEIR OWN link when they open it.</p><p style="color:#666;font-size:13px" id="refInfo"></p></div></div>
+<div id="p-fr" class="page"><br><h2>👥 Friends - Invite</h2><div class="box">Invite friends = +10 per friend<br>My Invites: <b id="invCount">0</b><br><br><b id="myInvite" style="word-break:break-all;font-size:13px">Loading your invite link...</b><br><br><button class="minebtn" onclick="copyInvite()">📋 COPY MY INVITE LINK</button><button class="minebtn" onclick="claimInvite()" style="background:#8aff00">✅ CLAIM MY INVITE +10</button><p style="color:#666;font-size:13px">Tap CLAIM when 1 friend joined with your link. +10 NTON will go to you.</p><p style="color:#666;font-size:13px" id="invMsg">This is YOUR link. Your friends will get THEIR OWN link when they open it.</p><p style="color:#666;font-size:13px" id="refInfo"></p><div style="background:#eef2e6;padding:10px;border-radius:10px;margin-top:10px"><b>My Invite List</b><br><span style="font-size:13px;color:#666" id="inviteList">No invites yet - Share your link!</span></div></div></div>
 <div id="p-pro" class="page"><br><h2>👤 Profile</h2><div class="box">NTON Miner<br>ID: <b id="myId">Guest</b><br>Balance: <b id="b2">0.0000</b> $NTON<br>Level: 1<br>Wallet: Not Connected<br><br><button class="minebtn" onclick="alert('Wallet connect coming soon')">🔗 CONNECT TON WALLET</button></div></div>
-<div class="nav"><button onclick="show('up',this)"><b>⬆️</b>Upgrade</button><button onclick="show('earn',this)"><b>🎁</b>Earn</button><button class="mine on" onclick="show('mine',this)">⛏️</button><button onclick="show('fr',this)"><b>👥</b>Friends</button><button onclick="show('pro',this)"><b>👤</b>Profile</button></div>
-<script>
-let bal=parseFloat(localStorage.getItem('nton')||0),on=false,sec=0,iv;
-let joined=JSON.parse(localStorage.getItem('joined')||'[false,false,false,false,false]');
-let invites=parseInt(localStorage.getItem('my_invites')||0);
-let myId="guest";
-let myInviteLink="https://t.me/NTON_mining_bot/app";
-if(window.Telegram && Telegram.WebApp){
- Telegram.WebApp.ready(); Telegram.WebApp.expand();
- let u=Telegram.WebApp.initDataUnsafe?.user;
- if(u){ myId=String(u.id); }
- let start=Telegram.WebApp.initDataUnsafe?.start_param;
- if(start && start.indexOf("ref_")==0){
-  let inviter=start.replace("ref_","");
-  if(inviter!=myId && !localStorage.getItem('joined_via')){
-   localStorage.setItem('joined_via',inviter);
-   let el=document.getElementById('refInfo');
-   if(el) el.innerText="You joined via invite from ID: "+inviter+" - They get +10";
-  }
- }
-}
-myInviteLink="https://t.me/NTON_mining_bot/app?startapp=ref_"+myId;
-function upd(){document.getElementById('b').innerText=bal.toFixed(4);document.getElementById('b2').innerText=bal.toFixed(4);document.getElementById('h').innerText=bal.toFixed(2);document.getElementById('st').innerText=bal.toFixed(2)+' / 9.13';document.getElementById('bar').style.width=Math.min(100,bal/9.13*100)+'%';document.getElementById('myId').innerText=myId;document.getElementById('myInvite').innerText=myInviteLink;document.getElementById('invCount').innerText=invites;document.getElementById('crew').innerText=invites;localStorage.setItem('nton',bal);joined.forEach((j,i)=>{let btn=document.getElementById('cb'+i);if(j){btn.disabled=false;btn.classList.add('ok');if(btn.innerText.includes('JOIN'))btn.innerText='Claim +5'}})}
-upd();
-function show(p,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById('p-'+p).classList.add('on');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0)}
-function mine(){on=!on;let btn=document.getElementById('mb');if(on){btn.innerText='⏹️ STOP';document.getElementById('r').innerText='+36 /hr';iv=setInterval(()=>{sec++;document.getElementById('tm').innerText='Mining: '+sec+'s - +36 /hr';bal+=0.01;upd()},1000)}else{btn.innerText='⛏️ START MINING';document.getElementById('r').innerText='+0 /hr';clearInterval(iv)}}
-function unlock(i){joined[i]=true;localStorage.setItem('joined',JSON.stringify(joined));let btn=document.getElementById('cb'+i);btn.disabled=false;btn.classList.add('ok');btn.innerText='Claim +5'}
-function claim(a,btn){bal+=a;upd();btn.innerText='DONE ✅';btn.disabled=true}
-function claimMine(){alert('Claimed - Balance: '+bal.toFixed(4)+' NTON')}
-function copyInvite(){if(navigator.clipboard){navigator.clipboard.writeText(myInviteLink);}document.getElementById('invMsg').innerText='✅ Copied! This is YOUR link - Share it!';}
-</script>
-</body></html>
+<div class="nav"><button onclick="show('up',this)"><b>⬆️</b>Upgrade</button><button onclick="show('earn',this)"><b>🎁</b>Earn</button><button class="mine on" onclick="show('mine',this)">⛏️</button><button onclick="show('fr',this)"><b>👥</b>Friends</button><button onclick="show('pro',this)"><b>👤</b>Profile
